@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 400px;
+            padding: 20px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        #preview {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        button {
+            width: 100%;
+            background: #007bff;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Formulário de Cadastro</h2>
+
+        <form>
+
+            <label>Nome:</label>
+            <input type="text" placeholder="Digite seu nome" required>
+
+            <label>Email:</label>
+            <input type="email" placeholder="Digite seu email" required >
+
+            <label>Gostou do site?</label>
+            <input type="range" min="0" max="100" required>
+
+            <label>Data:</label>
+            <input type="data">
+
+            <label>Mês:</label>
+            <input type="month">
+
+            <label>Semana:</label>
+            <input type="week">
+
+            <label>Hora:</label>
+            <input type="time">
+
+            <label>Endereço:</label>
+            <input type="text" placeholder="Digite seu endereço" required>
+
+            <label>Foto pessoal:</label>
+            <input type="file" accept="image/*" id="foto" onchange="previewFoto()">
+            <img id="preview" alt="Prévia da foto">
+
+            <label>Sexo:</label>
+            <select required>
+                <option value="">Selecione</option>
+                <option>Masculino</option>
+                <option>Feminino</option>
+                <option>Outro</option>
+            </select>
+
+            <label>Estado civil:</label>
+            <select required>
+                <option value="">Selecione</option>
+                <option>Solteiro(a)</option>
+                <option>Casado(a)</option>
+                <option>Divorciado(a)</option>
+                <option>Viúvo(a)</option>
+            </select>
+
+            <label>Senha:</label>
+            <input type="password" placeholder="Digite uma senha" required>
+
+            <label>Meio de locomoção:</label>
+            <select required>
+                <option value="">Selecione</option>
+                <option>Carro</option>
+                <option>Moto</option>
+                <option>Bicicleta</option>
+                <option>Transporte público</option>
+                <option>A pé</option>
+            </select>
+
+            <button type="submit">Enviar</button>
+
+        </form>
+    </div>
+
+<script>
+function previewFoto() {
+    const file = document.getElementById("foto").files[0];
+    const preview = document.getElementById("preview");
+
+    if (file) {
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>
